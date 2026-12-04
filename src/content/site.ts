@@ -68,10 +68,10 @@ export const projects: Project[] = [
   },
   {
     title: "SYRUP model",
-    summary: "Interactive valuation model for Maple's SYRUP token, with inputs from the pipeline.",
-    tags: ["Model", "Next.js"],
-    live: "https://syrupmodel.paultimofeev.com",
-    repo: "https://github.com/paultimfv/maple-model",
+    summary: "Interactive 2030 valuation model for Maple's SYRUP token, with actuals from the Maple pipeline.",
+    tags: ["TypeScript", "Next.js"],
+    live: "https://maple.paultimofeev.com/syrup#model",
+    repo: "https://github.com/paultimfv/maple-dashboard",
   },
 ];
 
