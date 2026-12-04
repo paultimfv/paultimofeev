@@ -148,7 +148,6 @@ export default function DataTable({ projects, dataWork }: { projects: Project[];
                         <p className="mt-3 text-[12.5px] text-muted">Built with {r.tags?.join(", ")}</p>
                         <div className="mt-3 flex gap-5 text-[13.5px]">
                           {r.live && <a href={r.live} tabIndex={isOpen ? 0 : -1} className="underline underline-offset-4">Open dashboard</a>}
-                          {r.repo && <a href={r.repo} tabIndex={isOpen ? 0 : -1} className="underline underline-offset-4">View code</a>}
                         </div>
                       </div>
                     </div>
