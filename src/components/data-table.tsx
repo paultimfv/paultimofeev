@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import type { Project, DataWork } from "@/content/site";
 import { logoFor } from "@/content/logos";
 
-type Kind = "Pipeline" | DataWork["kind"];
+type Kind = "Pipeline" | "Model" | DataWork["kind"];
 type Row = { title: string; kind: Kind; date: string; year: string; summary?: string; tags?: string[]; chains?: Project["chains"]; live?: string; repo?: string; url?: string };
 
 const icons: Record<Kind, React.ReactNode> = {
   Pipeline: <path d="M2 4h4l2 4h6M2 12h4l2-4" />,
+  Model: <path d="M2.5 13.5h11M4 11V8M8 11V4.5M12 11V6.5" />,
   Dune: <><circle cx="8" cy="8" r="6" /><path d="M2.5 10.5c3-1 7-1 11-3" /></>,
   Python: <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" />,
   "Claude skills": <path d="M8 2v12M2 8h12M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4" />,
@@ -31,7 +32,7 @@ const Chains = ({ chains }: { chains?: Project["chains"] }) =>
 export default function DataTable({ projects, dataWork }: { projects: Project[]; dataWork: DataWork[] }) {
   const rows: Row[] = [
     // Pipelines refresh daily, so they show as live rather than with a year.
-    ...projects.map((p) => ({ ...p, kind: "Pipeline" as const, date: "", year: p.live ? "Live" : "-" })),
+    ...projects.map((p) => ({ ...p, kind: (p.tags.includes("Model") ? "Model" : "Pipeline") as Kind, date: "", year: p.live ? "Live" : "-" })),
     ...[...dataWork].sort((a, b) => b.date.localeCompare(a.date)).map((d) => ({ ...d, year: d.year ?? d.date.slice(0, 4) })),
   ];
   const kinds = [...new Set(rows.map((r) => r.kind))];
@@ -59,7 +60,7 @@ export default function DataTable({ projects, dataWork }: { projects: Project[];
   const q = query.trim().toLowerCase();
   const filtering = q !== "" || kind !== null;
   const shown = rows.filter((r) =>
-    (filtering || tab === "all" || r.kind === "Pipeline") &&
+    (filtering || tab === "all" || r.kind === "Pipeline" || r.kind === "Model") &&
     (!kind || r.kind === kind) &&
     (!q || [r.title, r.kind, r.summary, ...(r.tags ?? [])].join(" ").toLowerCase().includes(q)));
 
@@ -119,7 +120,7 @@ export default function DataTable({ projects, dataWork }: { projects: Project[];
         <ul>
           {shown.map((r, i) => {
             const id = r.title + r.kind;
-            const expandable = r.kind === "Pipeline";
+            const expandable = r.kind === "Pipeline" || r.kind === "Model";
             const isOpen = open === id;
             const cells = (
               <>

@@ -117,46 +117,14 @@ a { text-underline-offset: 3px; }
   .face, .board { transition: none; }
 }
 
-/* Projects: each one drawn as a flow, in the timeline's line-and-dot style. */
-.flow { position: relative; display: grid; grid-template-columns: repeat(var(--steps), 1fr); }
-.flow::before {
-  content: ""; position: absolute; top: 6px; height: 1px; background: var(--muted);
-  left: calc(100% / var(--steps) / 2); right: calc(100% / var(--steps) / 2);
-}
-.flow li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 10px; }
-.flow-node { position: relative; z-index: 1; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--muted); background: var(--page); }
-.flow .outcome .flow-node { background: var(--ink); border-color: var(--ink); }
-.flow-label { margin-top: 12px; max-width: 18ch; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.flow .outcome .flow-label { color: var(--ink); }
-.flow-pulse {
-  position: absolute; z-index: 2; top: 3px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
-  background: var(--ink); opacity: 0; left: calc(100% / var(--steps) / 2);
-}
-.flow-project:hover .flow-pulse { animation: flow-run 1.6s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
-@keyframes flow-run {
-  0% { opacity: 1; left: calc(100% / var(--steps) / 2); }
-  85% { opacity: 1; }
-  100% { opacity: 0; left: calc(100% - 100% / var(--steps) / 2); }
-}
-@media (max-width: 639px) {
-  .flow { grid-template-columns: 1fr; gap: 18px; }
-  .flow::before { top: 6px; bottom: 6px; left: 6px; right: auto; width: 1px; height: auto; }
-  .flow li { flex-direction: row; align-items: flex-start; gap: 14px; text-align: left; padding: 0; }
-  .flow-node { flex: none; }
-  .flow-label { margin-top: -3px; max-width: none; }
-  .flow-pulse { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flow-project:hover .flow-pulse { animation: none; }
-}
-
 /* All writing: a card catalog. Drawer fronts are topics; the tray below holds that drawer's index cards. */
 .cabinet {
   --brass: #a8915c;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   padding: 10px; background: var(--wood-edge); border-radius: 3px;
 }
-@media (min-width: 900px) { .cabinet { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 640px) { .cabinet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .cabinet { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .drawer {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   height: 92px; cursor: pointer; border-radius: 2px;
@@ -171,7 +139,7 @@ a { text-underline-offset: 3px; }
 .drawer-label {
   display: flex; align-items: baseline; gap: 6px; max-width: calc(100% - 16px);
   padding: 3px 9px; border: 2px solid var(--brass); border-radius: 2px;
-  background: #ece6d8; color: #1f1f1f; font-family: var(--font-serif); font-size: 14px; white-space: nowrap;
+  background: #ece6d8; color: #1f1f1f; font-family: var(--font-serif); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .drawer-count { font-size: 11.5px; color: #6b6457; }
 .drawer-pull { width: 34px; height: 11px; border: 2px solid var(--brass); border-top: none; border-radius: 0 0 18px 18px; }

@@ -29,7 +29,7 @@ export default function Timeline({ entries }: { entries: Entry[] }) {
               return (
                 <div key={e.org + e.start} className="relative h-14">
                   <div className={`absolute top-2 h-2 rounded-full ${e.end ? "bg-muted" : "bg-ink"}`} style={{ left: pos(s), width: `max(6px, ${((f - s) / span) * 100}%)` }} />
-                  <div className="absolute top-6 whitespace-nowrap text-[12.5px]" style={{ left: `min(${pos(s)}, 70%)` }}>
+                  <div className="absolute top-6 left-0 right-0 truncate text-[12.5px] md:right-auto md:left-[var(--l)] md:overflow-visible md:whitespace-nowrap" style={{ "--l": `min(${pos(s)}, 70%)` } as React.CSSProperties}>
                     <span className="text-ink">{e.org}</span>{e.title && <span className="text-muted"> {e.title}</span>}
                   </div>
                 </div>

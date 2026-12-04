@@ -3,7 +3,7 @@
 export const site = {
   name: "Paul Timofeev",
   intro:
-    "I’m a researcher with 6 years of experience across the digital asset ecosystem, currently leading the research newsletter at Shoal, read by 2,000+ founders, capital allocators, and researchers. Using onchain data and qualitative research, I spot emerging trends and businesses early and break down complex technical topics into clear, intuitive writing. I believe in a future where money moves as freely as information does on the web today.",
+    "I’m a researcher with 6 years of experience across the digital asset ecosystem, currently leading the research newsletter at Shoal, read by 2,000+ founders, capital allocators, and researchers. I use onchain data and qualitative research to find emerging trends and businesses, and write about technical topics in plain language.",
   email: "paul.timfv@gmail.com",
   // Links under the intro, in this order. A link with an empty href is hidden.
   links: [
@@ -75,28 +75,19 @@ export const projects: Project[] = [
   },
 ];
 
-// Projects: demos and experiments. Shown at the bottom of the Work page, after All writing.
-// `flow` is drawn as a schematic, left to right; the last step is the outcome. `status` sits under it.
-export type Experiment = Project & { flow: string[]; status: string };
+// Projects: apps, shown under the Data section. Each links to its live site.
+export type App = { title: string; summary: string; live: string };
 
-export const experiments: Experiment[] = [
+export const apps: App[] = [
   {
-    title: "x402 any-token",
-    summary: "Paying x402 APIs with whatever token you hold.",
-    flow: ["Any token in your wallet", "One Permit2 signature", "Contract swaps through Uniswap", "Merchant receives exact USDC"],
-    status: "Works end-to-end on a Base fork; the hosted demo is a simulation.",
-    tags: ["Solidity", "TypeScript", "Permit2", "Uniswap V3"],
-    live: "https://x402-anytoken.vercel.app",
-    repo: "https://github.com/paultimfv/x402-anytoken",
+    title: "Swap402",
+    summary: "Pay any x402 endpoint with any token on Base. Settles real payments on Base mainnet.",
+    live: "https://swap402.paultimofeev.com",
   },
   {
-    title: "memebot",
-    summary: "An experiment in trading memecoins in the first minute after launch.",
-    flow: ["Token launches", "Skip likely rugs", "Buy small at a tiny market cap", "Sell when wallet activity turns"],
-    status: "Work in progress; the hosted demo runs the strategy on a simulated launchpad.",
-    tags: ["TypeScript", "Simulation"],
-    live: "https://memebot-zeta.vercel.app",
-    repo: "https://github.com/paultimfv/memebot",
+    title: "Learn Cryptography",
+    summary: "Interactive course on cryptographic standards, the post-quantum migration and current news.",
+    live: "https://learncryptography.vercel.app",
   },
 ];
 

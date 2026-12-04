@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { site, projects, dataWork, experiments } from "@/content/site";
+import { site, projects, dataWork, apps } from "@/content/site";
 import writing from "@/content/writing.json";
 import featured from "@/content/featured.json";
 import Archive from "@/components/archive";
 import Bookshelf from "@/components/bookshelf";
 import DataTable from "@/components/data-table";
-import Experiments from "@/components/experiments";
+import Apps from "@/components/apps";
 
 export default function Home() {
   return (
@@ -40,15 +40,15 @@ export default function Home() {
       </section>
 
       <section className="mt-20">
+        <h2 className="text-[20px] font-semibold">Projects</h2>
+        <Apps items={apps} />
+      </section>
+
+      <section className="mt-20">
         <h2 className="text-[20px] font-semibold">All writing</h2>
         <Archive pieces={writing} />
       </section>
 
-      <section className="mt-20">
-        <h2 className="text-[20px] font-semibold">Projects</h2>
-        <p className="mt-1 text-[14px] text-ink-2">Demos and experiments, built to test ideas.</p>
-        <Experiments items={experiments} />
-      </section>
     </>
   );
 }
